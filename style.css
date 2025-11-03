@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #ffffff, #ffe6e6);
+  color: #b30000;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+header {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+}
+
+.logo {
+  width: 100px;
+  height: auto;
+}
+
+.end-logo {
+  margin-bottom: 15px;
+}
+
+/* --- Sekcje ekranów --- */
+.screen {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(179, 0, 0, 0.2);
+  padding: 40px;
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.screen.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hidden {
+  display: none;
+}
+
+/* --- Tekst --- */
+h1, h2 {
+  color: #b30000;
+  margin-bottom: 20px;
+}
+
+/* --- Przyciski --- */
+.btn {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 25px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn.main {
+  background-color: #b30000;
+  color: #fff;
+}
+
+.btn.main:hover {
+  background-color: #8b0000;
+  transform: scale(1.05);
+}
+
+.btn.green {
+  background-color: #2e7d32;
+}
+
+.btn.green:hover {
+  background-color: #1b5e20;
+}
+
+.btn-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.answer-btn {
+  background-color: #ffe6e6;
+  color: #b30000;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  transition: 0.3s ease;
+}
+
+.answer-btn:hover {
+  background-color: #ffcccc;
+  transform: scale(1.03);
+}
+
+.answer-btn.correct {
+  background-color: #8bc34a;
+  color: #fff;
+}
+
+.answer-btn.wrong {
+  background-color: #f44336;
+  color: #fff;
+}
+
+/* --- Animacje fade --- */
+.fade-in {
+  animation: fadeIn 0.6s forwards;
+}
+.fade-out {
+  animation: fadeOut 0.6s forwards;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeOut {
+  from {opacity: 1; transform: translateY(0);}
+  to {opacity: 0; transform: translateY(-20px);}
+}
